@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>成绩查询</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; max-width: 500px; margin:auto; }
+    h2 { color:#2b7be4; }
+    input, button { padding: 8px; font-size: 16px; margin:4px 0; }
+    #result { margin-top: 20px; padding: 10px; border:1px solid #ddd; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <h2>成绩查询系统（演示版）</h2>
+  <p>请输入姓名或学号：</p>
+  <input id="q" placeholder="例如：0727 或 CHEN RUIFENG">
+  <button onclick="search()">查询</button>
+
+  <div id="result"></div>
+
+<script>
+const records = [
+  {
+    name: "CHEN RUIFENG",
+    id: "0727",
+    subject: "PUBG",
+    score: "67% (80)",
+    grade: "C"
+  }
+];
+
+function search(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const match = records.find(r => r.name.toLowerCase()===q || r.id.toLowerCase()===q);
+  const result = document.getElementById("result");
+  if(match){
+    result.innerHTML = `
+      <strong>${match.name}</strong> (学号: ${match.id})<br>
+      科目：${match.subject}<br>
+      成绩：${match.score}<br>
+      等级：${match.grade}
+    `;
+  } else {
+    result.innerHTML = "未找到该考生";
+  }
+}
+</script>
+</body>
+</html>
